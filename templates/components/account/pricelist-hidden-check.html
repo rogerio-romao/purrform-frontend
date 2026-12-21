@@ -1,0 +1,23 @@
+{{!--
+    Temporary: the trade pricelist is outdated from 1 Jan 2027 until the new one is ready.
+    For Trade / New Trader customers this adds `pricelist-hidden` to <html> from that date,
+    which hides the Pricelist tab (desktop + mobile account nav) and makes the inbox page
+    redirect to orders. To bring the tab back, remove the include in navigation-menu.html
+    (and this file).
+--}}
+<script>
+    (function () {
+        var pricelistGroups = ['Trade', 'New Trader'];
+        // UK is on GMT in January, so midnight UTC is midnight UK time.
+        var hideFrom = Date.parse('2027-01-01T00:00:00Z');
+
+        if (pricelistGroups.indexOf('{{customer_group_name}}') !== -1 && Date.now() >= hideFrom) {
+            document.documentElement.classList.add('pricelist-hidden');
+        }
+    })();
+</script>
+<style>
+    .pricelist-hidden [data-account-inbox-tab] {
+        display: none !important;
+    }
+</style>
