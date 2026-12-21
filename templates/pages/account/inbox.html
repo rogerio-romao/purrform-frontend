@@ -1,4 +1,11 @@
-{{#partial "page"}} {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+{{#partial "page"}}
+<script>
+    // Pricelist temporarily withdrawn (see components/account/pricelist-hidden-check)
+    if (document.documentElement.classList.contains('pricelist-hidden')) {
+        window.location.replace('{{urls.account.orders.all}}');
+    }
+</script>
+{{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
 {{#if customer_group_name '===' 'Trade'}}
 <h1 class="page-heading page-heading--account">Pricelist</h1>
 {{else if customer_group_name '===' 'New Trader'}}

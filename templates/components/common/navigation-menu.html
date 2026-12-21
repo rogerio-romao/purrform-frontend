@@ -1,3 +1,4 @@
+{{#if customer}}{{> components/account/pricelist-hidden-check}}{{/if}}
 <nav class="navPages">
     <div class="navPages-quickSearch">
 
@@ -267,7 +268,7 @@
                         </a>
                     </li>
                     {{/if}}
-                    <li class="navPage-subMenu-item">
+                    <li class="navPage-subMenu-item" data-account-inbox-tab>
                         <a class="navPage-subMenu-action navPages-action" href="{{urls.account.inbox}}"
                             aria-label="{{lang 'account.mobile_nav.messages'}}">
                             {{lang 'account.mobile_nav.messages'}}

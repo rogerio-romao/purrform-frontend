@@ -8,7 +8,7 @@
                 <a class="navBar-action" href="{{urls.account.returns}}">{{lang 'account.nav.returns'}}</a>
             </li>
         {{/if}}
-        <li class="navBar-item {{#if account_page '===' 'messages'}}is-active{{/if}}">
+        <li class="navBar-item {{#if account_page '===' 'messages'}}is-active{{/if}}" data-account-inbox-tab>
             <a class="navBar-action" href="{{urls.account.inbox}}">{{lang 'account.nav.messages' num_new_messages=customer.num_new_messages}}</a>
         </li>
         <li class="navBar-item {{#if account_page '===' 'addresses'}}is-active{{/if}}">
